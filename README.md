@@ -1,26 +1,33 @@
+# Simple-AI-WAF
 
-# Ai-WAF: Intelligent Web Application Firewall
+A small experiment: can a basic ML classifier tell malicious requests from normal ones? The model is Multinomial Naive Bayes over TF-IDF features, trained on labeled request data, with a focus on SQL injection and XSS payloads.
 
-Ai-WAF is a lightweight, intelligent Web Application Firewall (WAF) built in Python.
-It uses machine learning (Multinomial Naive Bayes with TF-IDF vectorization) to detect web request attacks,
-including SQL Injection (SQLi) and Cross-Site Scripting (XSS).
+It runs as a local HTTP server. Incoming requests get classified; ones that look malicious are blocked, the rest are forwarded to a target server. It is a learning project, not something I would put in front of a production site.
 
-The system can be trained from labeled datasets, saves the trained model and vectorizer,
-and runs as a local or network-facing HTTP server. Incoming requests are analyzed and,
-if considered malicious, blocked. Legitimate requests are forwarded to a target server.
+## Setup
 
-## Features
-- Automatic training from CSV datasets
-- Real-time request analysis
-- SQL Injection & XSS detection
+```bash
+git clone https://github.com/NavidSec/Simple-AI-WAF.git
+cd Simple-AI-WAF
+pip install -r requirements.txt
+```
+
 ## Usage
-1. Prepare labeled dataset CSV files
-2. Run the training and WAF server script:
-   ```bash
-   sudo python3 web-sec-Ai.py
-   ```
-## Structure
-- `web-sec-Ai.py`: main script
-- `config/`: model and vectorizer storage
-- `data/`: CSV dataset storage
 
+Training data goes in `data/` as CSV files with `request` and `label` columns (`xss-sqli.csv` and `xss-sqli-s.csv` by default). The trained model and vectorizer are saved under `config/`.
+
+```bash
+python3 app.py
+```
+
+`test-app.py` is a small companion script for trying requests against it.
+
+## Layout
+
+- `app.py` — training and the WAF server
+- `data/` — labeled CSV datasets
+- `config/` — saved model and vectorizer
+
+## License
+
+MIT. See [LICENSE](LICENSE).
